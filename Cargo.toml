@@ -1,0 +1,23 @@
+[package]
+name = "rust-efficiency"
+version = "0.2.1"
+edition = "2024"
+rust-version = "1.88"
+description = "Cut the tokens AI coding agents spend on Rust repositories"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Zonatto-Luiz/rust-efficiency"
+readme = "README.md"
+keywords = ["rust", "cargo", "llm", "ai", "tokens"]
+categories = ["development-tools::cargo-plugins", "command-line-utilities"]
+exclude = ["fixtures", "scripts"]
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+ignore = "0.4.35"
+proc-macro2 = { version = "1.0.107", features = ["span-locations"] }
+quote = "1.0.47"
+regex = "1.13.2"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["preserve_order"] }
+syn = { version = "2", features = ["full", "extra-traits"] }

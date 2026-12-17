@@ -1,0 +1,54 @@
+{
+  "env": {
+    "CARGO_TERM_COLOR": "never",
+    "CARGO_TERM_PROGRESS_WHEN": "never"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(rust-efficiency outline *)",
+      "PowerShell(rust-efficiency outline *)",
+      "Bash(rust-efficiency map *)",
+      "PowerShell(rust-efficiency map *)",
+      "Bash(rust-efficiency find *)",
+      "PowerShell(rust-efficiency find *)",
+      "Bash(rust-efficiency read *)",
+      "PowerShell(rust-efficiency read *)",
+      "Bash(rust-efficiency audit *)",
+      "PowerShell(rust-efficiency audit *)",
+      "Bash(rust-efficiency log *)",
+      "PowerShell(rust-efficiency log *)",
+      "Bash(rust-efficiency feedback *)",
+      "PowerShell(rust-efficiency feedback *)",
+      "Bash(rust-efficiency guide *)",
+      "PowerShell(rust-efficiency guide *)"
+    ],
+    "deny": [
+      "Read(./target/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rust-efficiency hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rust-efficiency session-start",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

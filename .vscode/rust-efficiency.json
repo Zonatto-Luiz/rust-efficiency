@@ -1,0 +1,13 @@
+{
+  "about": "Written by `rust-efficiency init`: the settings values it added, so `rust-efficiency uninstall` removes only these. Commit it with the settings file.",
+  "added": [
+    [
+      "search.exclude",
+      "**/target"
+    ],
+    [
+      "files.watcherExclude",
+      "**/target/**"
+    ]
+  ]
+}

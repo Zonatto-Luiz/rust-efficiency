@@ -1,0 +1,139 @@
+    Checking fixture-errors v0.0.0 (/workspace/rust-efficiency\fixtures\errors)
+error[E0425]: cannot find value `undefined_value` in this scope
+  --> src\lib.rs:89:5
+   |
+89 |     undefined_value + another_missing
+   |     ^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `another_missing` in this scope
+  --> src\lib.rs:89:23
+   |
+89 |     undefined_value + another_missing
+   |                       ^^^^^^^^^^^^^^^ not found in this scope
+
+warning: unused import: `std::collections::HashMap`
+  --> src\lib.rs:93:5
+   |
+93 | use std::collections::HashMap;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0308]: mismatched types
+  --> src\lib.rs:64:18
+   |
+64 |     move_players(global)
+   |     ------------ ^^^^^^ expected `Transform`, found `GlobalTransform`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected struct `Query<(Entity, &Transform, Option<&LinearVelocity>), _>`
+              found struct `Query<(Entity, &GlobalTransform, Option<&LinearVelocity>), _>`
+note: function defined here
+  --> src\lib.rs:58:8
+   |
+58 | pub fn move_players(players: MoverQuery<'_>) -> usize {
+   |        ^^^^^^^^^^^^ -----------------------
+
+error[E0308]: mismatched types
+  --> src\lib.rs:69:22
+   |
+69 |     let first: u32 = b;
+   |                ---   ^ expected `u32`, found `u64`
+   |                |
+   |                expected due to this
+   |
+help: you can convert a `u64` to a `u32` and panic if the converted value doesn't fit
+   |
+69 |     let first: u32 = b.try_into().unwrap();
+   |                       ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src\lib.rs:70:23
+   |
+70 |     let second: u32 = b + 1;
+   |                 ---   ^^^^^ expected `u32`, found `u64`
+   |                 |
+   |                 expected due to this
+   |
+help: you can convert a `u64` to a `u32` and panic if the converted value doesn't fit
+   |
+70 |     let second: u32 = (b + 1).try_into().unwrap();
+   |                       +     +++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src\lib.rs:71:22
+   |
+71 |     let third: u32 = b * 2;
+   |                ---   ^^^^^ expected `u32`, found `u64`
+   |                |
+   |                expected due to this
+   |
+help: you can convert a `u64` to a `u32` and panic if the converted value doesn't fit
+   |
+71 |     let third: u32 = (b * 2).try_into().unwrap();
+   |                      +     +++++++++++++++++++++
+
+error[E0277]: `Player` doesn't implement `std::fmt::Display`
+  --> src\lib.rs:84:19
+   |
+84 |     format!("{}", player)
+   |              --   ^^^^^^ `Player` cannot be formatted with the default formatter
+   |              |
+   |              required by this formatting parameter
+   |
+help: the trait `std::fmt::Display` is not implemented for `Player`
+  --> src\lib.rs:46:1
+   |
+46 | pub struct Player;
+   | ^^^^^^^^^^^^^^^^^
+   = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead
+
+error[E0499]: cannot borrow `*items` as mutable more than once at a time
+  --> src\lib.rs:78:23
+   |
+77 |     let first = &mut items[0];
+   |                      ----- first mutable borrow occurs here
+78 |     let second = &mut items[1];
+   |                       ^^^^^ second mutable borrow occurs here
+79 |     first.push_str(second);
+   |     ----- first borrow later used here
+   |
+   = help: use `.split_at_mut(position)` to obtain two mutable non-overlapping sub-slices
+
+warning: unused variable: `a`
+  --> src\lib.rs:95:9
+   |
+95 |     let a = 1;
+   |         ^ help: if this is intentional, prefix it with an underscore: `_a`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `b`
+  --> src\lib.rs:96:9
+   |
+96 |     let b = 2;
+   |         ^ help: if this is intentional, prefix it with an underscore: `_b`
+
+warning: unused variable: `c`
+  --> src\lib.rs:97:9
+   |
+97 |     let c = 3;
+   |         ^ help: if this is intentional, prefix it with an underscore: `_c`
+
+warning: unused variable: `d`
+  --> src\lib.rs:98:9
+   |
+98 |     let d = 4;
+   |         ^ help: if this is intentional, prefix it with an underscore: `_d`
+
+warning: unused variable: `e`
+  --> src\lib.rs:99:9
+   |
+99 |     let e = 5;
+   |         ^ help: if this is intentional, prefix it with an underscore: `_e`
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0499.
+For more information about an error, try `rustc --explain E0277`.
+warning: `fixture-errors` (lib) generated 6 warnings
+error: could not compile `fixture-errors` (lib) due to 8 previous errors; 6 warnings emitted

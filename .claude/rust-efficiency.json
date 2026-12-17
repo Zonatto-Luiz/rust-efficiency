@@ -1,0 +1,18 @@
+{
+  "about": "Written by `rust-efficiency init`: the settings values it added, so `rust-efficiency uninstall` removes only these. Commit it with the settings file.",
+  "added": [
+    [
+      "env",
+      "CARGO_TERM_COLOR"
+    ],
+    [
+      "env",
+      "CARGO_TERM_PROGRESS_WHEN"
+    ],
+    [
+      "permissions",
+      "deny",
+      "Read(./target/**)"
+    ]
+  ]
+}

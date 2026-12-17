@@ -1,0 +1,8 @@
+[package]
+name = "fixture-warnings"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+# Standalone: never part of the parent package.
+[workspace]
