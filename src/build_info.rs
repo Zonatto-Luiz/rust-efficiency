@@ -23,5 +23,8 @@ pub fn same_commit(head: &str, commit: &str) -> bool {
     !head.is_empty() && !commit.is_empty() && (head.starts_with(&commit) || commit.starts_with(&head))
 }
 
+// An explicit path, because `build.rs` also includes this file: rustfmt then resolves a bare `mod tests;`
+// relative to `build.rs` (to `src/tests.rs`) and fails.
 #[cfg(test)]
+#[path = "build_info/tests.rs"]
 mod tests;
