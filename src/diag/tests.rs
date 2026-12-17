@@ -280,7 +280,10 @@ fn leading_separator_dropped_by_clap_is_restored() {
     let v = |s: &[&str]| s.iter().map(|a| a.to_string()).collect::<Vec<_>>();
     // `clippy -- -D warnings`: clap returns the args without the `--`.
     assert_eq!(restore_separator(&v(&["--", "-D", "warnings"]), v(&["-D", "warnings"])), v(&["--", "-D", "warnings"]));
-    assert_eq!(cargo_args(&restore_separator(&v(&["--", "-D", "warnings"]), v(&["-D", "warnings"]))), v(&["--message-format=json", "--", "-D", "warnings"]));
+    assert_eq!(
+        cargo_args(&restore_separator(&v(&["--", "-D", "warnings"]), v(&["-D", "warnings"]))),
+        v(&["--message-format=json", "--", "-D", "warnings"])
+    );
     // A `--` after other args already reaches us.
     let mid = v(&["--all-targets", "--", "-D", "warnings"]);
     assert_eq!(restore_separator(&mid, mid.clone()), mid);
